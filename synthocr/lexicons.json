@@ -1,5 +1,7 @@
 {
   "en": {
+    "headings": ["Article", "Section", "Chapter", "Table"],
+    "ordinals": ["First", "Second", "Third", "Fourth", "Fifth"],
     "subjects": ["The students", "The teachers", "The readers", "The visitors", "The researchers", "The children", "The writers", "The neighbors"],
     "verbs": ["read books", "write notes", "discuss new ideas", "work together", "ask questions", "share stories"],
     "places": ["in the library", "at the school", "in the garden", "at the museum", "in the city", "near the river"],
@@ -12,6 +14,8 @@
     "punctuation": "“”‘’–—…€£"
   },
   "ckb": {
+    "headings": ["ماددەی", "بڕگەی", "بەشی", "خشتەی"],
+    "ordinals": ["یەکەم", "دووەم", "سێیەم", "چوارەم", "پێنجەم"],
     "subjects": ["خوێندکارەکان", "مامۆستاکان", "خوێنەران", "گەشتیاران", "نووسەران", "منداڵەکان", "هاوڕێکان", "هاوسێکان"],
     "verbs": ["کتێب دەخوێننەوە", "تێبینی دەنووسن", "گفتوگۆ دەکەن", "کار دەکەن", "پرسیار دەکەن", "چیرۆک دەگێڕنەوە"],
     "places": ["لە کتێبخانەدا", "لە قوتابخانەدا", "لە باخچەدا", "لە مۆزەخانەدا", "لە شاردا", "لە نزیک ڕووبارەکەدا"],
@@ -24,6 +28,8 @@
     "punctuation": "،؛؟٪«»…–"
   },
   "ar": {
+    "headings": ["المادة", "الفقرة", "الفصل", "الجدول"],
+    "ordinals": ["أولاً", "ثانياً", "ثالثاً", "رابعاً", "خامساً"],
     "subjects": ["الطلاب", "المعلمون", "القراء", "الزوار", "الباحثون", "الأطفال", "الكتاب", "الجيران"],
     "verbs": ["يقرؤون الكتب", "يكتبون الملاحظات", "يناقشون أفكارًا جديدة", "يعملون معًا", "يطرحون الأسئلة", "يتبادلون القصص"],
     "places": ["في المكتبة", "في المدرسة", "في الحديقة", "في المتحف", "في المدينة", "بالقرب من النهر"],
@@ -36,6 +42,8 @@
     "punctuation": "،؛؟٪٫٬«»…–"
   },
   "fa": {
+    "headings": ["ماده", "بند", "فصل", "جدول"],
+    "ordinals": ["اول", "دوم", "سوم", "چهارم", "پنجم"],
     "subjects": ["دانشجویان", "معلمان", "خوانندگان", "بازدیدکنندگان", "پژوهشگران", "کودکان", "نویسندگان", "همسایه‌ها"],
     "verbs": ["کتاب می‌خوانند", "یادداشت می‌نویسند", "گفت‌وگو می‌کنند", "با هم کار می‌کنند", "پرسش می‌کنند", "داستان تعریف می‌کنند"],
     "places": ["در کتابخانه", "در مدرسه", "در باغ", "در موزه", "در شهر", "کنار رودخانه"],
@@ -48,6 +56,8 @@
     "punctuation": "،؛؟٪٫٬«»…–"
   },
   "de": {
+    "headings": ["Artikel", "Abschnitt", "Kapitel", "Tabelle"],
+    "ordinals": ["Erstens", "Zweitens", "Drittens", "Viertens", "Fünftens"],
     "subjects": ["Die Studierenden", "Die Lehrkräfte", "Die Leser", "Die Besucher", "Die Forschenden", "Die Kinder", "Die Autoren", "Die Nachbarn"],
     "verbs": ["lesen Bücher", "schreiben Notizen", "diskutieren neue Ideen", "arbeiten zusammen", "stellen Fragen", "erzählen Geschichten"],
     "places": ["in der Bibliothek", "in der Schule", "im Garten", "im Museum", "in der Stadt", "am Fluss"],
@@ -60,6 +70,8 @@
     "punctuation": "„“‚‘–—…€§"
   },
   "fr": {
+    "headings": ["Article", "Section", "Chapitre", "Tableau"],
+    "ordinals": ["Premièrement", "Deuxièmement", "Troisièmement", "Quatrièmement", "Cinquièmement"],
     "subjects": ["Les étudiants", "Les enseignants", "Les lecteurs", "Les visiteurs", "Les chercheurs", "Les enfants", "Les auteurs", "Les voisins"],
     "verbs": ["lisent des livres", "écrivent des notes", "discutent de nouvelles idées", "travaillent ensemble", "posent des questions", "racontent des histoires"],
     "places": ["à la bibliothèque", "à l’école", "dans le jardin", "au musée", "en ville", "près de la rivière"],
@@ -72,6 +84,8 @@
     "punctuation": "«»’–—…€"
   },
   "es": {
+    "headings": ["Artículo", "Sección", "Capítulo", "Tabla"],
+    "ordinals": ["Primero", "Segundo", "Tercero", "Cuarto", "Quinto"],
     "subjects": ["Los estudiantes", "Los profesores", "Los lectores", "Los visitantes", "Los investigadores", "Los niños", "Los autores", "Los vecinos"],
     "verbs": ["leen libros", "escriben notas", "comentan nuevas ideas", "trabajan juntos", "hacen preguntas", "cuentan historias"],
     "places": ["en la biblioteca", "en la escuela", "en el jardín", "en el museo", "en la ciudad", "cerca del río"],
@@ -84,6 +98,8 @@
     "punctuation": "¿¡«»–—…€ºª"
   },
   "tr": {
+    "headings": ["Madde", "Bölüm", "Kısım", "Tablo"],
+    "ordinals": ["Birinci", "İkinci", "Üçüncü", "Dördüncü", "Beşinci"],
     "subjects": ["Öğrenciler", "Öğretmenler", "Okurlar", "Ziyaretçiler", "Araştırmacılar", "Çocuklar", "Yazarlar", "Komşular"],
     "verbs": ["kitap okuyor", "not yazıyor", "yeni fikirleri tartışıyor", "birlikte çalışıyor", "soru soruyor", "hikâye anlatıyor"],
     "places": ["kütüphanede", "okulda", "bahçede", "müzede", "şehirde", "nehir kenarında"],

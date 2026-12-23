@@ -326,7 +326,7 @@ GENRES = (
     "table",
 )
 # Opt-in genres stay out of "mixed": its output for a given seed is documented.
-OPTIONAL_GENRES = ("characters",)
+OPTIONAL_GENRES = ("characters", "heading")
 LOCAL_DIGITS = {"ckb": "٠١٢٣٤٥٦٧٨٩", "ar": "٠١٢٣٤٥٦٧٨٩", "fa": "۰۱۲۳۴۵۶۷۸۹"}
 BRACKETS = {"(": ")", "[": "]", "{": "}", "<": ">", "«": "»"}
 
@@ -353,6 +353,24 @@ def _character_text(rng: random.Random, letters, digits, symbols) -> str:
             left, right = rng.choice((("", ""), ("", " "), (" ", ""), (" ", " ")))
             words.append(f"{group()}{left}{symbol}{right}{group()}")
     return " ".join(words)
+
+
+def _heading_text(rng: random.Random, words: dict, item: str) -> str:
+    """Numbered headings and list entries as printed in laws, reports and forms."""
+    heading, ordinal = rng.choice(words["headings"]), rng.choice(words["ordinals"])
+    number, dash = rng.randint(1, 200), rng.choice("-–")
+    return rng.choice(
+        (
+            f"{heading} ({number}):",
+            f"{heading} ({number})",
+            f"{heading} {number}: {item}",
+            f"{ordinal}: {item}",
+            f"{number}. {item}",
+            f"{number}{dash} {item}",
+            f"({number}) {item}",
+            f"{dash} {item}",
+        )
+    )
 
 
 def generate_text(output: Path, count: int, seed: int, genre: str, language: str) -> dict:
@@ -447,6 +465,8 @@ def generate_text(output: Path, count: int, seed: int, genre: str, language: str
                     text = f"{a} {operator} {b} = {answer}"
                 elif kind == "characters":
                     text = _character_text(rng, *decks[locale])
+                elif kind == "heading":
+                    text = _heading_text(rng, words, item)
                 else:
                     text = (
                         f"user{number}+{locale}@example.org | "

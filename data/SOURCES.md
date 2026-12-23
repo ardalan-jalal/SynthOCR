@@ -141,6 +141,9 @@ punctuation mark of a language evenly into short random groups. Use it to give a
 OCR model enough examples of characters that sentences and templates rarely or
 never contain, such as `_`, `#`, `ؤ` or `ڤ`. It is not natural text.
 
+`--genre heading` is opt-in for the same reason. It writes numbered headings and
+list entries, such as `ماددەی (18):` or `7. Book`, from authored word lists.
+
 ## Kurdish spelling cases v1
 
 `raw/kurdish-spelling-v1/` contains **274 distinct cases: 176 Sorani (`ckb`) and

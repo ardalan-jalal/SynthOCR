@@ -13,7 +13,13 @@ from pathlib import Path
 from uuid import uuid4
 
 from . import __version__
-from .config import AUGMENTATION_FIELDS, DOCUMENT_LAYERS, DOCUMENT_PRESETS, load_config
+from .config import (
+    AUGMENTATION_FIELDS,
+    DOCUMENT_LAYERS,
+    DOCUMENT_PRESETS,
+    PRINT_FIELDS,
+    load_config,
+)
 from .corpora import snapshot
 from .fonts import (
     CATALOG,
@@ -190,6 +196,8 @@ def parser():
                 type=float,
                 help="Override effect strength (0..1); zero disables, omitted inherits the preset",
             )
+        for name, description in PRINT_FIELDS.items():
+            sub.add_argument("--" + name.replace("_", "-"), type=float, help=description)
         if command == "kurdish":
             sub.add_argument("--language", choices=["sorani", "kurmanji", "both"], default="sorani")
             sub.add_argument(
