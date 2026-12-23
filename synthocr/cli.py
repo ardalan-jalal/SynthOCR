@@ -30,7 +30,7 @@ from .pipeline import export, generate
 from .preview import preview
 from .spelling import LANGUAGES as SPELLING_LANGUAGES
 from .spelling import spelling_cases, write_spelling
-from .text import GENRES, generate_text, prepare
+from .text import GENRES, OPTIONAL_GENRES, generate_text, prepare
 from .verify import verify
 
 
@@ -250,7 +250,7 @@ def parser():
     text.add_argument(
         "--genre",
         default="mixed",
-        choices=["mixed", *GENRES],
+        choices=["mixed", *GENRES, *OPTIONAL_GENRES],
     )
     text.add_argument(
         "--language",

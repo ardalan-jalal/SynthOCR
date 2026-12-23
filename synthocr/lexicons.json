@@ -7,7 +7,9 @@
     "items": ["Book", "Notebook", "Pencil", "Tea", "Rice", "Bread", "Coffee", "Paper", "Milk", "Apple", "Soap", "Bag"],
     "streets": ["Library Road", "Garden Street", "River Avenue", "School Lane", "Market Road", "Museum Street"],
     "cities": ["Erbil", "Sulaymaniyah", "Duhok", "Baghdad", "Basra", "Kirkuk"],
-    "total": "Total", "invoice": "Invoice", "unit": "Unit", "quantity": "Quantity"
+    "total": "Total", "invoice": "Invoice", "unit": "Unit", "quantity": "Quantity",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+    "punctuation": "“”‘’–—…€£"
   },
   "ckb": {
     "subjects": ["خوێندکارەکان", "مامۆستاکان", "خوێنەران", "گەشتیاران", "نووسەران", "منداڵەکان", "هاوڕێکان", "هاوسێکان"],
@@ -17,7 +19,9 @@
     "items": ["کتێب", "دەفتەر", "پێنووس", "چا", "برنج", "نان", "قاوە", "کاغەز", "شیر", "سێو", "سابوون", "جانتا"],
     "streets": ["شەقامی کتێبخانە", "شەقامی باخچە", "شەقامی ڕووبار", "شەقامی قوتابخانە", "شەقامی بازاڕ", "شەقامی مۆزەخانە"],
     "cities": ["هەولێر", "سلێمانی", "دهۆک", "بەغدا", "بەسرە", "کەرکووک"],
-    "total": "کۆی گشتی", "invoice": "پسووڵە", "unit": "نرخی یەکە", "quantity": "ژمارە"
+    "total": "کۆی گشتی", "invoice": "پسووڵە", "unit": "نرخی یەکە", "quantity": "ژمارە",
+    "letters": "ئابپتجچحخدرڕزژسشعغفڤقکگلڵمنوۆهەیێ",
+    "punctuation": "،؛؟٪«»…–"
   },
   "ar": {
     "subjects": ["الطلاب", "المعلمون", "القراء", "الزوار", "الباحثون", "الأطفال", "الكتاب", "الجيران"],
@@ -27,7 +31,9 @@
     "items": ["كتاب", "دفتر", "قلم", "شاي", "أرز", "خبز", "قهوة", "ورق", "حليب", "تفاح", "صابون", "حقيبة"],
     "streets": ["شارع المكتبة", "شارع الحديقة", "شارع النهر", "شارع المدرسة", "شارع السوق", "شارع المتحف"],
     "cities": ["أربيل", "السليمانية", "دهوك", "بغداد", "البصرة", "كركوك"],
-    "total": "المجموع", "invoice": "فاتورة", "unit": "سعر الوحدة", "quantity": "الكمية"
+    "total": "المجموع", "invoice": "فاتورة", "unit": "سعر الوحدة", "quantity": "الكمية",
+    "letters": "ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي",
+    "punctuation": "،؛؟٪٫٬«»…–"
   },
   "fa": {
     "subjects": ["دانشجویان", "معلمان", "خوانندگان", "بازدیدکنندگان", "پژوهشگران", "کودکان", "نویسندگان", "همسایه‌ها"],
@@ -37,7 +43,9 @@
     "items": ["کتاب", "دفتر", "مداد", "چای", "برنج", "نان", "قهوه", "کاغذ", "شیر", "سیب", "صابون", "کیف"],
     "streets": ["خیابان کتابخانه", "خیابان باغ", "خیابان رودخانه", "خیابان مدرسه", "خیابان بازار", "خیابان موزه"],
     "cities": ["تهران", "شیراز", "تبریز", "اصفهان", "رشت", "کرمانشاه"],
-    "total": "مجموع", "invoice": "صورت‌حساب", "unit": "قیمت واحد", "quantity": "تعداد"
+    "total": "مجموع", "invoice": "صورت‌حساب", "unit": "قیمت واحد", "quantity": "تعداد",
+    "letters": "ءآأؤئابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی",
+    "punctuation": "،؛؟٪٫٬«»…–"
   },
   "de": {
     "subjects": ["Die Studierenden", "Die Lehrkräfte", "Die Leser", "Die Besucher", "Die Forschenden", "Die Kinder", "Die Autoren", "Die Nachbarn"],
@@ -47,7 +55,9 @@
     "items": ["Buch", "Heft", "Bleistift", "Tee", "Reis", "Brot", "Kaffee", "Papier", "Milch", "Apfel", "Seife", "Tasche"],
     "streets": ["Bibliotheksstraße", "Gartenstraße", "Flussweg", "Schulstraße", "Marktstraße", "Museumsstraße"],
     "cities": ["Berlin", "München", "Köln", "Hamburg", "Bremen", "Dresden"],
-    "total": "Gesamt", "invoice": "Rechnung", "unit": "Einzelpreis", "quantity": "Menge"
+    "total": "Gesamt", "invoice": "Rechnung", "unit": "Einzelpreis", "quantity": "Menge",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÄÖÜäöüßẞ",
+    "punctuation": "„“‚‘–—…€§"
   },
   "fr": {
     "subjects": ["Les étudiants", "Les enseignants", "Les lecteurs", "Les visiteurs", "Les chercheurs", "Les enfants", "Les auteurs", "Les voisins"],
@@ -57,7 +67,9 @@
     "items": ["Livre", "Cahier", "Crayon", "Thé", "Riz", "Pain", "Café", "Papier", "Lait", "Pomme", "Savon", "Sac"],
     "streets": ["Rue de la Bibliothèque", "Rue du Jardin", "Rue de la Rivière", "Rue de l’École", "Rue du Marché", "Rue du Musée"],
     "cities": ["Paris", "Lyon", "Nice", "Lille", "Nantes", "Bordeaux"],
-    "total": "Total", "invoice": "Facture", "unit": "Prix unitaire", "quantity": "Quantité"
+    "total": "Total", "invoice": "Facture", "unit": "Prix unitaire", "quantity": "Quantité",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÂÆÇÉÈÊËÎÏÔŒÙÛÜŸàâæçéèêëîïôœùûüÿ",
+    "punctuation": "«»’–—…€"
   },
   "es": {
     "subjects": ["Los estudiantes", "Los profesores", "Los lectores", "Los visitantes", "Los investigadores", "Los niños", "Los autores", "Los vecinos"],
@@ -67,7 +79,9 @@
     "items": ["Libro", "Cuaderno", "Lápiz", "Té", "Arroz", "Pan", "Café", "Papel", "Leche", "Manzana", "Jabón", "Bolsa"],
     "streets": ["Calle de la Biblioteca", "Calle del Jardín", "Calle del Río", "Calle de la Escuela", "Calle del Mercado", "Calle del Museo"],
     "cities": ["Madrid", "Sevilla", "Valencia", "Málaga", "Bilbao", "Toledo"],
-    "total": "Total", "invoice": "Factura", "unit": "Precio unitario", "quantity": "Cantidad"
+    "total": "Total", "invoice": "Factura", "unit": "Precio unitario", "quantity": "Cantidad",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÁÉÍÑÓÚÜáéíñóúü",
+    "punctuation": "¿¡«»–—…€ºª"
   },
   "tr": {
     "subjects": ["Öğrenciler", "Öğretmenler", "Okurlar", "Ziyaretçiler", "Araştırmacılar", "Çocuklar", "Yazarlar", "Komşular"],
@@ -77,6 +91,8 @@
     "items": ["Kitap", "Defter", "Kalem", "Çay", "Pirinç", "Ekmek", "Kahve", "Kâğıt", "Süt", "Elma", "Sabun", "Çanta"],
     "streets": ["Kütüphane Caddesi", "Bahçe Sokak", "Nehir Caddesi", "Okul Sokak", "Pazar Caddesi", "Müze Sokak"],
     "cities": ["Ankara", "İstanbul", "İzmir", "Bursa", "Konya", "Van"],
-    "total": "Toplam", "invoice": "Fatura", "unit": "Birim fiyat", "quantity": "Miktar"
+    "total": "Toplam", "invoice": "Fatura", "unit": "Birim fiyat", "quantity": "Miktar",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÇĞİÖŞÜçğıöşüÂÎÛâîû",
+    "punctuation": "“”‘’–—…₺"
   }
 }

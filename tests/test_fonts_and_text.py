@@ -1,5 +1,7 @@
 import json
 import re
+import string
+from collections import Counter
 from decimal import Decimal
 from importlib.resources import files
 from pathlib import Path
@@ -95,6 +97,24 @@ def test_arithmetic_answers_are_correct(tmp_path, language):
         assert match
         a, b, result = map(int, (match[1], match[3], match[4]))
         assert result == (a + b if match[2] == "+" else a - b if match[2] == "-" else a * b)
+
+
+@pytest.mark.parametrize("language", ["en", "ckb", "ar", "fa", "de", "fr", "es", "tr"])
+def test_character_text_covers_every_letter_digit_and_symbol_evenly(tmp_path, language):
+    lexicon = json.loads(files("synthocr").joinpath("lexicons.json").read_text(encoding="utf-8"))
+    path = tmp_path / "characters.jsonl"
+    generate_text(path, 1000, 7, "characters", language)
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    assert all(row["text"] == normalize(row["text"]) for row in rows)
+    counts = Counter("".join(row["text"] for row in rows))
+    for pool in (
+        lexicon[language]["letters"],
+        string.digits,
+        string.punctuation + lexicon[language]["punctuation"],
+    ):
+        seen = [counts[character] for character in pool]
+        assert min(seen) >= 30
+        assert max(seen) <= 3 * min(seen)
 
 
 @pytest.mark.parametrize(
