@@ -9,7 +9,7 @@ type: software
 authors:
   - family-names: Jalal
     given-names: Ardalan
-version: 2.1.0
+version: 2.3.0
 license:
   - MIT
   - Apache-2.0
