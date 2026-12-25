@@ -161,6 +161,8 @@ synthocr kurdish --check --language both          # all 274 Kurdish spelling cas
 | `--augmentation 0..1` | Share of images with backgrounds and effects. |
 | `--background-preset NAME` | Document background, e.g. `office-scan`, `aged-paper`; repeat to mix. |
 | `--rotation`, `--blur`, `--contrast` | Upper limits for tilt (degrees), blur (pixels) and contrast change. |
+| `--wide-spaces`, `--kashida`, `--bold` | Share of images (0..1) with wide word gaps, stretched Arabic-script letters or bold type. |
+| `--tight-crop`, `--low-resolution` | Share of images (0..1) cut close to the text or degraded like a poor scan. |
 | `--format png\|jpg\|webp\|tif` | Image format. |
 | `--seed N`, `--workers N` | Reproducibility and parallel workers. |
 | `--output PATH` | A new, empty folder; existing data is never overwritten. |

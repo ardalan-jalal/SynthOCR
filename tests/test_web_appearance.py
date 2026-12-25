@@ -15,7 +15,7 @@ pytest.importorskip("httpx2")
 from fastapi.testclient import TestClient
 
 from synthocr import web
-from synthocr.config import AUGMENTATION_FIELDS, DOCUMENT_LAYERS
+from synthocr.config import AUGMENTATION_FIELDS, DOCUMENT_LAYERS, PRINT_FIELDS
 from synthocr.verify import verify
 
 APPEARANCE = {
@@ -33,6 +33,7 @@ APPEARANCE = {
     "background_weights": {},
     "preset_colors": True,
     **dict.fromkeys(DOCUMENT_LAYERS),
+    **dict.fromkeys(PRINT_FIELDS, 0),
 }
 
 

@@ -178,6 +178,11 @@ class AppearanceRequest(BaseModel):
     scan_banding: float | None = Field(default=None, ge=0, le=1, allow_inf_nan=False, strict=True)
     speckles: float | None = Field(default=None, ge=0, le=1, allow_inf_nan=False, strict=True)
     binding_shadow: float | None = Field(default=None, ge=0, le=1, allow_inf_nan=False, strict=True)
+    wide_spaces: float = Field(default=0, ge=0, le=1, allow_inf_nan=False, strict=True)
+    kashida: float = Field(default=0, ge=0, le=1, allow_inf_nan=False, strict=True)
+    bold: float = Field(default=0, ge=0, le=1, allow_inf_nan=False, strict=True)
+    tight_crop: float = Field(default=0, ge=0, le=1, allow_inf_nan=False, strict=True)
+    low_resolution: float = Field(default=0, ge=0, le=1, allow_inf_nan=False, strict=True)
 
     @model_validator(mode="after")
     def valid_appearance(self):

@@ -6,6 +6,7 @@ import json
 import os
 import random
 import sqlite3
+import string
 import tempfile
 import unicodedata
 from dataclasses import asdict
@@ -324,6 +325,52 @@ GENRES = (
     "contact",
     "table",
 )
+# Opt-in genres stay out of "mixed": its output for a given seed is documented.
+OPTIONAL_GENRES = ("characters", "heading")
+LOCAL_DIGITS = {"ckb": "٠١٢٣٤٥٦٧٨٩", "ar": "٠١٢٣٤٥٦٧٨٩", "fa": "۰۱۲۳۴۵۶۷۸۹"}
+BRACKETS = {"(": ")", "[": "]", "{": "}", "<": ">", "«": "»"}
+
+
+def _deck(rng: random.Random, pool: str):
+    """Deal every character once before any repeats, so rare ones are never starved."""
+    while True:
+        yield from rng.sample(pool, len(pool))
+
+
+def _character_text(rng: random.Random, letters, digits, symbols) -> str:
+    """Join short random groups so each symbol appears in varied surroundings."""
+
+    def group() -> str:
+        deck = letters if rng.random() < 0.75 else digits
+        return "".join(next(deck) for _ in range(rng.randint(1, 6)))
+
+    words = []
+    for _ in range(rng.randint(2, 5)):
+        symbol = next(symbols)
+        if symbol in BRACKETS and rng.random() < 0.5:
+            words.append(f"{symbol}{group()}{BRACKETS[symbol]}")
+        else:
+            left, right = rng.choice((("", ""), ("", " "), (" ", ""), (" ", " ")))
+            words.append(f"{group()}{left}{symbol}{right}{group()}")
+    return " ".join(words)
+
+
+def _heading_text(rng: random.Random, words: dict, item: str) -> str:
+    """Numbered headings and list entries as printed in laws, reports and forms."""
+    heading, ordinal = rng.choice(words["headings"]), rng.choice(words["ordinals"])
+    number, dash = rng.randint(1, 200), rng.choice("-–")
+    return rng.choice(
+        (
+            f"{heading} ({number}):",
+            f"{heading} ({number})",
+            f"{heading} {number}: {item}",
+            f"{ordinal}: {item}",
+            f"{number}. {item}",
+            f"{number}{dash} {item}",
+            f"({number}) {item}",
+            f"{dash} {item}",
+        )
+    )
 
 
 def generate_text(output: Path, count: int, seed: int, genre: str, language: str) -> dict:
@@ -332,11 +379,20 @@ def generate_text(output: Path, count: int, seed: int, genre: str, language: str
     from importlib.resources import files
 
     lexicons = json.loads(files("synthocr").joinpath("lexicons.json").read_text(encoding="utf-8"))
-    if count <= 0 or genre not in (*GENRES, "mixed") or language not in (*lexicons, "mixed"):
+    genres = (*GENRES, *OPTIONAL_GENRES, "mixed")
+    if count <= 0 or genre not in genres or language not in (*lexicons, "mixed"):
         raise ValueError("Choose a positive count, a supported genre, and a supported language")
     rng = random.Random(seed)
     languages = list(lexicons) if language == "mixed" else [language]
     rng.shuffle(languages)
+    decks = {}
+    for name in languages:
+        native = LOCAL_DIGITS.get(name, "")
+        decks[name] = (
+            _deck(rng, lexicons[name]["letters"]),
+            _deck(rng, string.digits + native),
+            _deck(rng, string.punctuation + lexicons[name]["punctuation"]),
+        )
     output.parent.mkdir(parents=True, exist_ok=True)
     if output.exists():
         raise FileExistsError(output)
@@ -407,14 +463,17 @@ def generate_text(output: Path, count: int, seed: int, genre: str, language: str
                     operator = rng.choice(("+", "-", "×"))
                     answer = a + b if operator == "+" else a - b if operator == "-" else a * b
                     text = f"{a} {operator} {b} = {answer}"
+                elif kind == "characters":
+                    text = _character_text(rng, *decks[locale])
+                elif kind == "heading":
+                    text = _heading_text(rng, words, item)
                 else:
                     text = (
                         f"user{number}+{locale}@example.org | "
                         f"+964 7{rng.randrange(1_000_000_000):09}"
                     )
-                if locale in {"ckb", "ar", "fa"} and rng.random() < 0.4:
-                    digits = "۰۱۲۳۴۵۶۷۸۹" if locale == "fa" else "٠١٢٣٤٥٦٧٨٩"
-                    text = text.translate(str.maketrans("0123456789", digits))
+                if locale in LOCAL_DIGITS and kind != "characters" and rng.random() < 0.4:
+                    text = text.translate(str.maketrans(string.digits, LOCAL_DIGITS[locale]))
                 row = {
                     "text": text,
                     "genre": kind,

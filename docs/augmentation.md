@@ -158,6 +158,34 @@ These settings control an augmented image:
 - `texture_strength`: grain amplitude, from 0 to 0.25. Zero removes texture
   from paper and noise. It does not change solid or gradient backgrounds.
 
+## Match real printed pages
+
+Justified pages have wide, uneven word gaps and stretched letters; headings are bold;
+line detectors cut close to the ink; scans are small and compressed. These settings
+add that. Each is the share of **all** images it applies to, from 0 (the default, off)
+to 1, and does not depend on `augmentation`:
+
+- `wide_spaces`: draws each word gap one to five spaces wide.
+- `kashida`: stretches joined Arabic-script letters with U+0640, in fonts that have it.
+  It never splits a lam-alef ligature.
+- `bold`: thickens strokes by 1.5–3.5% of the type size.
+- `tight_crop`: cuts the image 1–6 pixels outside the ink.
+- `low_resolution`: shrinks the image to 45–90% and adds JPEG artifacts, whatever
+  the output format.
+
+```sh
+synthocr generate --wide-spaces 0.5 --kashida 0.2 --bold 0.15 \
+    --tight-crop 0.5 --low-resolution 0.5 --output dataset/print
+```
+
+The label stays exactly as written: extra spaces and kashidas exist only in the image,
+so a model learns to read them as one space and as the plain word. Leave `kashida` off
+if your transcriptions must keep it. What was applied is recorded per image in
+`print_effects`, and `synthocr text --genre heading` writes matching numbered headings
+and list entries. The options are available in the CLI, configuration and API.
+
+## Defaults
+
 The CLI/config defaults retain legacy paper, grayscale and texture strength
 0.04, with 25% augmented images. The UI's **Balanced** preset applies office
 scan, aged paper or phone photo to 75% of images using recipe palettes and

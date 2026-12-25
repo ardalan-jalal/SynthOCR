@@ -1,6 +1,7 @@
 """RAQM shaping, bounded font reuse, and deterministic Pillow augmentation."""
 
 import hashlib
+import io
 import math
 import random
 import unicodedata
@@ -26,9 +27,15 @@ from .config import (
     validate_augmentation,
 )
 from .downloads import sha256
-from .fonts import Font
+from .fonts import Coverage, Font
 
 AUGMENT_MARGIN = 4  # Room for bicubic resampling and the blur halo.
+KASHIDA = "\N{ARABIC TATWEEL}"
+# Letters that connect to the following letter, and letters that accept that connection.
+JOINS_NEXT = frozenset("ئبپتثجچحخسشصضطظعغفڤقکكگلڵمنهھیيێ")
+JOINS_PREVIOUS = JOINS_NEXT | frozenset("آأإاةدذرزژڕۆؤوىە")
+LAM, ALEF = frozenset("لڵ"), frozenset("آأإا")
+MIN_LOW_RESOLUTION_HEIGHT = 16
 
 
 def _color(value: str, mode: str):
@@ -99,6 +106,68 @@ def _effect_rng(seed: int, effect: str) -> random.Random:
     """A layer consumes only its own stream, keeping comparisons matched."""
     digest = hashlib.sha256(f"{seed}:{effect}".encode()).digest()
     return random.Random(int.from_bytes(digest[:16], "big"))
+
+
+def _widen_spaces(text: str, rng: random.Random) -> str:
+    """Repeat ordinary spaces as in justified text: a wide base gap, slightly uneven."""
+    base = rng.choices((2, 3, 4), (55, 30, 15))[0]
+    return "".join(
+        " " * (base + rng.choice((-1, 0, 0, 1))) if character == " " else character
+        for character in text
+    )
+
+
+def _stretch_letters(text: str, rng: random.Random) -> str:
+    """Insert kashidas between letters that connect, never inside a lam-alef ligature."""
+    slots = [
+        index
+        for index, (left, right) in enumerate(zip(text, text[1:], strict=False), 1)
+        if left in JOINS_NEXT and right in JOINS_PREVIOUS and not (left in LAM and right in ALEF)
+    ]
+    if not slots:
+        return text
+    chosen = set(rng.sample(slots, rng.randint(1, max(1, len(slots) // 4))))
+    return "".join(
+        KASHIDA * rng.choice((1, 1, 2, 3)) + character if index in chosen else character
+        for index, character in enumerate(text)
+    )
+
+
+def _tight_crop(image: Image.Image, bbox, rng: random.Random):
+    """Cut the image a few pixels outside the ink; never through it."""
+    left, top, right, bottom = bbox
+    box = (
+        max(0, left - rng.randint(1, 6)),
+        max(0, top - rng.randint(1, 6)),
+        min(image.width, right + rng.randint(1, 6)),
+        min(image.height, bottom + rng.randint(1, 6)),
+    )
+    result = image.crop(box)
+    image.close()
+    return result, (left - box[0], top - box[1], right - box[0], bottom - box[1])
+
+
+def _low_resolution(image: Image.Image, bbox, rng: random.Random):
+    """Shrink the image and add JPEG artifacts, keeping a legible minimum height."""
+    scale = max(rng.uniform(0.45, 0.9), min(1, MIN_LOW_RESOLUTION_HEIGHT / image.height))
+    size = tuple(max(1, round(value * scale)) for value in image.size)
+    method = rng.choice(
+        (Image.Resampling.BILINEAR, Image.Resampling.BICUBIC, Image.Resampling.LANCZOS)
+    )
+    quality = rng.randint(45, 90)
+    with image, image.resize(size, method) as small, io.BytesIO() as stream:
+        small.save(stream, "JPEG", quality=quality)
+        with Image.open(stream) as decoded:
+            result = decoded.copy()
+        across, down = size[0] / image.width, size[1] / image.height
+    left, top, right, bottom = bbox
+    bbox = (
+        math.floor(left * across),
+        math.floor(top * down),
+        min(size[0], math.ceil(right * across)),
+        min(size[1], math.ceil(bottom * down)),
+    )
+    return result, bbox, {"scale": scale, "jpeg_quality": quality}
 
 
 def _mask_size(dimensions: tuple[int, int]) -> tuple[int, int]:
@@ -328,6 +397,7 @@ class Renderer:
         self.settings = settings
         self.background_distribution = background_distribution(settings)
         self.cache_size = cache_size
+        self.coverage = Coverage(cache_size)
         self.cache: OrderedDict[tuple[Font, int], ImageFont.FreeTypeFont] = OrderedDict()
 
     def font(self, face: Font, size: int):
@@ -354,8 +424,32 @@ class Renderer:
             k=1,
         )[0]
 
+    def _typeset(self, text: str, face: Font, seed: int):
+        """Choose the drawn text and stroke. The label itself never changes.
+
+        Each option has its own random stream, so enabling one does not move the others
+        and images without these options stay identical to earlier versions.
+        """
+        g = self.settings
+        drawn, stroke, effects = text, 0.0, {}
+        rng = _effect_rng(seed, "wide_spaces")
+        if " " in text and rng.random() < g.wide_spaces:
+            drawn = _widen_spaces(drawn, rng)
+            effects["wide_spaces"] = drawn.count(" ") - text.count(" ")
+        rng = _effect_rng(seed, "kashida")
+        if rng.random() < g.kashida and not self.coverage.missing(face, frozenset({ord(KASHIDA)})):
+            stretched = _stretch_letters(drawn, rng)
+            if stretched != drawn:
+                effects["kashida"] = len(stretched) - len(drawn)
+                drawn = stretched
+        rng = _effect_rng(seed, "bold")
+        if rng.random() < g.bold:
+            stroke = rng.uniform(0.015, 0.035)
+        return drawn, stroke, effects
+
     def render(self, text: str, face: Font, seed: int, language: str = ""):
         g = self.settings
+        text, stroke, effects = self._typeset(text, face, seed)
         rng = random.Random(seed)
         augment = rng.random() < g.augmentation
         preset = self._background_preset(seed) if augment and g.background_presets else ""
@@ -382,6 +476,9 @@ class Renderer:
         # Reduce oversized lines before allocating an image; never crop the transcription.
         for _ in range(8):
             font = self.font(face, size)
+            if stroke:
+                # Relative to the type size; heavier strokes would close up the dots.
+                layout["stroke_width"] = effects["bold"] = max(1, round(size * stroke))
             left, top, right, bottom = font.getbbox(text, **layout)
             width, height = right - left, bottom - top
             if width <= 0 or height <= 0:
@@ -482,6 +579,13 @@ class Renderer:
         ):
             image.close()
             raise ValueError("Augmented ink reaches the canvas edge; increase padding or bounds")
+        rng = _effect_rng(seed, "tight_crop")
+        if rng.random() < g.tight_crop:
+            image, bbox = _tight_crop(image, bbox, rng)
+            effects["tight_crop"] = True
+        rng = _effect_rng(seed, "low_resolution")
+        if rng.random() < g.low_resolution:
+            image, bbox, effects["low_resolution"] = _low_resolution(image, bbox, rng)
         return image, {
             "width": image.width,
             "height": image.height,
@@ -490,6 +594,7 @@ class Renderer:
             "direction": direction,
             "language": layout.get("language", ""),
             "augmentation": augmentation,
+            **({"print_effects": effects} if effects else {}),
         }
 
 

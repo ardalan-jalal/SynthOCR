@@ -166,6 +166,16 @@ DOCUMENT_PRESETS = {
     },
 }
 
+# How real pages are typeset and cut out. Each value is a share of all images and is
+# independent of `augmentation`; labels always stay as written.
+PRINT_FIELDS = {
+    "wide_spaces": "Share of images with wide, uneven word gaps, as in justified text (0..1)",
+    "kashida": "Share of images with stretched Arabic-script letters (0..1)",
+    "bold": "Share of images drawn with thicker strokes (0..1)",
+    "tight_crop": "Share of images cut close to the ink (0..1)",
+    "low_resolution": "Share of images shrunk and JPEG-compressed like a poor scan (0..1)",
+}
+
 AUGMENTATION_FIELDS = (
     "augmentation",
     "background",
@@ -181,6 +191,7 @@ AUGMENTATION_FIELDS = (
     "background_weights",
     "preset_colors",
     *DOCUMENT_LAYERS,
+    *PRINT_FIELDS,
 )
 
 
@@ -270,6 +281,7 @@ def validate_augmentation(settings) -> None:
         ("rotation", 10),
         ("blur", 2),
         ("contrast", 0.5),
+        *((name, 1) for name in PRINT_FIELDS),
     ):
         value = getattr(settings, name)
         if type(value) not in {int, float} or not isfinite(value) or not 0 <= value <= maximum:
@@ -393,6 +405,11 @@ class Generation:
     scan_banding: float | None = None
     speckles: float | None = None
     binding_shadow: float | None = None
+    wide_spaces: float = 0
+    kashida: float = 0
+    bold: float = 0
+    tight_crop: float = 0
+    low_resolution: float = 0
     train_ratio: float = 0.9
     validation_ratio: float = 0.05
 
